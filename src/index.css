@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-anime-bg: #0F1115;
+  --color-anime-card: #1A1D24;
+  --color-anime-accent: #FF4800;
+  --color-anime-secondary: #E0E0E0;
+  --color-anime-muted: #8b8b9a;
+}
+
+@layer base {
+  body {
+    @apply bg-anime-bg text-anime-secondary font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-black tracking-tighter uppercase;
+  }
+}
+
+.anime-gradient-text {
+  @apply text-white;
+}
+
+.editorial-accent {
+  @apply text-anime-accent font-mono text-[10px] tracking-[0.3em] uppercase;
+}
+
+.glass-morphism {
+  @apply bg-anime-bg/95 backdrop-blur-md border-b border-white/10;
+}
+
+.editorial-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-anime-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-anime-accent;
+}
